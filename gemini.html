@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zzMestreEdits - Hub Oficial</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+
+    <style>
+        :root { --cor-mestre: #4285f4; --bg: #0f0f0f; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); color: white; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; transition: background 0.5s; }
+        
+        /* Cabeçalho */
+        #header { background: #1a1a1a; padding: 15px; text-align: center; border-bottom: 3px solid var(--cor-mestre); box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .nome-canal { font-size: 24px; font-weight: bold; color: var(--cor-mestre); text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Mola de Upgrade */
+        #area-mola { text-align: center; padding: 15px; background: rgba(255,255,255,0.03); }
+        #mola { font-size: 60px; cursor: pointer; display: inline-block; transition: 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275); user-select: none; }
+        #mola:active { transform: scaleY(0.3) scaleX(1.4); }
+        .mola-label { font-size: 10px; color: var(--cor-mestre); font-weight: bold; margin-top: 5px; }
+
+        /* Chat */
+        #chat { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+        .balao { padding: 14px 18px; border-radius: 20px; max-width: 80%; font-size: 16px; line-height: 1.4; }
+        .bot { background: #262626; align-self: flex-start; border-left: 5px solid var(--cor-mestre); border-bottom-left-radius: 2px; }
+        .user { background: var(--cor-mestre); align-self: flex-end; border-bottom-right-radius: 2px; color: white; }
+
+        /* Rodapé */
+        #barra { padding: 15px; background: #1a1a1a; display: flex; gap: 10px; border-top: 1px solid #333; }
+        input { flex: 1; padding: 12px 20px; border-radius: 30px; border: 1px solid #444; background: #2b2b2b; color: white; outline: none; font-size: 16px; }
+        button { background: var(--cor-mestre); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 20px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+        /* Efeitos dos Eggs */
+        .emoji-drop { position: fixed; top: -50px; font-size: 30px; animation: fall 3s linear forwards; z-index: 1000; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+        #snake-canvas { background: #000; border: 2px solid var(--cor-mestre); margin-top: 10px; border-radius: 10px; display: block; max-width: 100%; }
+        
+        .shake { animation: shake 0.4s; }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+    </style>
+</head>
+<body>
+
+<div id="header"><div class="nome-canal">🎬 @zzMestreEdits</div></div>
+
+<div id="area-mola">
+    <div id="mola">🌀</div>
+    <div class="mola-label">APERTE PARA UPGRADE</div>
+</div>
+
+<div id="chat">
+    <div class="balao bot"><b>Mestre Bot:</b> Salve! O site oficial do <b>@zzMestreEdits</b> está online. <br><br>Digite <b>emoji</b>, <b>cobrinha</b> ou <b>roblox 2</b> para testar os eggs!</div>
+</div>
+
+<div id="barra">
+    <input type="text" id="campo" placeholder="Mande sua mensagem..." autocomplete="off">
+    <button id="enviar">➤</button>
+</div>
+
+<script>
+    const chat = document.getElementById('chat');
+    const campo = document.getElementById('campo');
+    const botao = document.getElementById('enviar');
+    const mola = document.getElementById('mola');
+    let clicks = 0;
+
+    mola.onclick = () => {
+        clicks++;
+        document.body.classList.add('shake');
+        setTimeout(() => document.body.classList.remove('shake'), 400);
+        
+        const corRandom = '#' + Math.floor(Math.random()*16777215).toString(16);
+        document.documentElement.style.setProperty('--cor-mestre', corRandom);
+        
+        if(clicks % 10 === 0) {
+            falar("UPGRADE! O site está ficando cada vez mais bom! 🔥");
+        }
+    };
+
+    function falar(t) {
+        const b = document.createElement('div');
+        b.className = 'balao bot';
+        b.innerHTML = `<b>Mestre Bot:</b> ${t}`;
+        chat.appendChild(b);
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    function chuva() {
+        for(let i=0; i<20; i++) {
+            setTimeout(() => {
+                const e = document.createElement('div');
+                e.className = 'emoji-drop';
+                e.innerHTML = ['✨','🎬','🔥','💎'][Math.floor(Math.random()*4)];
+                e.style.left = Math.random()*90+"vw";
+                document.body.appendChild(e);
+                setTimeout(() => e.remove(), 3000);
+            }, i * 150);
+        }
+    }
+
+    function enviar() {
+        const msg = campo.value.trim();
+        const msgLow = msg.toLowerCase();
+        if(!msg) return;
+
+        const u = document.createElement('div');
+        u.className = 'balao user';
+        u.innerText = msg;
+        chat.appendChild(u);
+
+        if(msgLow === 'oi' || msgLow === 'olá') {
+            falar("E aí, Mestre! Tudo suave? O canal @zzMestreEdits é o melhor!");
+        } else if(msgLow === 'emoji') {
+            chuva(); falar("BRILHO TOTAL! ✨🎬");
+        } else if(msgLow === 'roblox 2') {
+            document.documentElement.style.setProperty('--cor-mestre', '#ff0000');
+            document.body.style.backgroundColor = "#1a0000";
+            falar("MODO GAMER ATIVADO! 🎮🔥");
+        } else if(msgLow === 'cobrinha') {
+            falar("Abrindo o jogo da cobra... 🐍<br><canvas id='snake-canvas' width='280' height='180'></canvas>");
+        } else if(msgLow === 'todos os easter eggs') {
+            chuva();
+            falar("EXPLOSÃO DE EGGS! VOCÊ LIBEROU TUDO! 🌪️💎");
+        } else {
+            falar("Mensagem recebida! Tamo junto, @zzMestreEdits.");
+        }
+
+        campo.value = "";
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    botao.onclick = enviar;
+    campo.onkeydown = (e) => { if(e.key === 'Enter') enviar(); };
+</script>
+
+</body>
+</html>
